@@ -1,0 +1,46 @@
+#include <LiquidCrystal.h>
+const int rs = 8, en = 9, d4 = 10, d5 = 11, d6 = 12, d7 = 13;
+LiquidCrystal lcd(rs, en, d4, d5, d6, d7);
+
+void setup() {
+
+  pinMode(5,OUTPUT);
+  pinMode(6,OUTPUT);
+  pinMode(7,OUTPUT);
+
+  
+    lcd.begin(16, 2);
+    lcd.clear();
+     lcd.setCursor(0, 0);
+       lcd.print("WATER MANAGMENT");
+         delay(500);
+}
+void loop()
+{
+  float water= analogRead(A0);
+  water=((water/1023.0)*5.0)*20;
+  lcd.clear();
+  lcd.setCursor(0,0);
+  lcd.print("water lev=");
+  lcd.print(water);
+  delay(1000);
+  if(water<=30){
+    digitalWrite(5,HIGH);
+    digitalWrite(6,LOW);
+    digitalWrite(7,LOW);
+
+  }
+  else if(water>30 && water<=60){
+    digitalWrite(6,HIGH);
+    digitalWrite(5,LOW);
+    digitalWrite(7,LOW);
+
+  }
+  else if(water>60){
+    digitalWrite(7,HIGH);
+    digitalWrite(6,LOW);
+    digitalWrite(5,LOW);
+
+  }
+
+} 
